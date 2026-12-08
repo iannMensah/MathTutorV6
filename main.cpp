@@ -62,7 +62,16 @@ int main() {
 
     // ending line
     cout << "Keep calm and do math!" << endl;
+
+    try {
+        SaveCurrentGame(userName, allQuestions);
+    } catch (const runtime_error &e) {
+        cout << endl;
+        cout << e.what() << endl;
+        
     return 0;
+}
+
 }
 //end of main
 //
