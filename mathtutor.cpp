@@ -335,7 +335,7 @@ vector<int> GenerateRandomQuestions(int mathLevel) {
             cout << "Program ended with an error -1" << endl;
 
             cout << "Please report this error to Debbie Johnson." << endl;
-
+            throw runtime_error ("Invalid Math Type: " + (static_cast<int>(mathType)));
             exit(-1); //end the program
     }
 

@@ -39,7 +39,7 @@ int main() {
     srand(time(0));
     DisplayGameIntro();
     userName = GetUserName();
-    
+
     try {
         mathLevel = LoadPreviousGame(userName, allQuestions);
     } catch (const runtime_error &e) {
@@ -47,7 +47,14 @@ int main() {
         cout << e.what() << endl;
     }
     do {
-        vector<int> currentQuestions = GenerateRandomQuestions(mathLevel);
+        vector<int> currentQuestions;
+        try {
+            currentQuestions = GenerateRandomQuestions(mathLevel);
+        } catch (const runtime_error &except) {
+            cout << endl;
+            cout << except.what() << endl;
+            return -1;
+        }
         isCorrect = GiveThreeAttempts(userName, currentQuestions);
 
         // used for leveling up and down
