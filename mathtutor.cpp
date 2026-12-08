@@ -403,11 +403,11 @@ void SaveCurrentGame(string userName, const vector<vector<int> > &allQuestions) 
     cout << allQuestions.size() << " question(s) saved to " << FILE_NAME << "."<< endl << endl;
     return;
 }
-    void LoadPreviousGame(string userName, const vector<vector<int> > &allQuestions) {
+    int LoadPreviousGame(string userName, vector<vector<int> > &allQuestions) {
         string userInput;
         ifstream inFS;
 
-        int mathLevel = 0;
+        int mathLevel = 1;
         int leftNumber = 0;
         int rightNumber = 0;
         int correctAnswer = 0;
@@ -419,9 +419,25 @@ void SaveCurrentGame(string userName, const vector<vector<int> > &allQuestions) 
         if (!inFS.is_open()) {
             cout << "It looks like you never played the game before, " << userName << "." << endl;
             cout<< "Good luck!" << endl << endl;
-            return;
+            return 1;
         }
 
         userInput = YesNoQuestion (userName + " Do you want to load your previous game?");
+
+    if (userInput == "n" || userInput == "no") {
+        cout << "You cancelled the load." << endl <<endl;
+        return 1;
+    }
+    cout <<"Loading previous game, please wait...." << endl;
+
+    while (inFS >> mathLevel >> leftNumber >> mathSymbol >> rightNumber>> correctAnswer>> attempts) {
+        allQuestions.push_back({mathLevel, leftNumber, mathSymbol, rightNumber, correctAnswer, attempts});
+    }
+   if (!inFS.eof()) {
+       throw runtime_error( " Something went wrong with reading the " + FILE_NAME + "file." );
+   }
+    inFS.close();
+    cout << allQuestions.size() << " question(s) loaded from" << FILE_NAME<< "." << endl << endl;
+    return mathLevel;
     }
 

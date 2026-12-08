@@ -39,7 +39,13 @@ int main() {
     srand(time(0));
     DisplayGameIntro();
     userName = GetUserName();
-    LoadPreviousGame(userName, allQuestions);
+    
+    try {
+        mathLevel = LoadPreviousGame(userName, allQuestions);
+    } catch (const runtime_error &e) {
+        cout << endl;
+        cout << e.what() << endl;
+    }
     do {
         vector<int> currentQuestions = GenerateRandomQuestions(mathLevel);
         isCorrect = GiveThreeAttempts(userName, currentQuestions);

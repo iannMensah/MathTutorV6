@@ -32,5 +32,5 @@ void DisplaySummaryReport(const vector<vector<int> > &allQuestions);
 
 void SaveCurrentGame(string userName, const vector<vector<int> > &allQuestions);
 
-void LoadPreviousGame ( string userName, const vector<vector<int> > &allQuestions);
+int LoadPreviousGame ( string userName, vector<vector<int> > &allQuestions);
 #endif //MATHTUTORV6_MATH_TUTOR_H
