@@ -20,7 +20,7 @@
 #include <vector>  // for storing tracking currentQuestions and the 2D vector
 #include <iomanip> //for formatting the summary columns with set w
 
-#include "math_tutor.h" // all the prototypes for the functions
+#include "mathtutor.h" // all the prototypes for the functions
 
 using namespace std;
 
@@ -55,9 +55,10 @@ int main() {
 
         //save the current question
         allQuestions.push_back(currentQuestions);
-        userInput = AskToPlayAgain(userName);
+        userInput = YesNoQuestion (userName + " Do you want to continue?");
     } while (userInput == "yes" || userInput == "y");
     DisplaySummaryReport(allQuestions);
+
 
     // ending line
     cout << "Keep calm and do math!" << endl;
